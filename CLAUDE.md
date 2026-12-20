@@ -50,8 +50,8 @@ Icons) kommen aus dem Submodule `amiga-devkit`:
   nach `mdconv.c`. `src/entity_stub.c` ersetzt md4cs `entity.c` (Entities bleiben wörtlich
   stehen, `MD_HTML_FLAG_VERBATIM_ENTITIES`).
 - `html_gadget/`: Git-Submodule (Amiga-HTML-Gadget); benutzt werden nur die Header aus
-  `html_gadget/include` (und `demo/boing.gif` fürs Archiv). Steht auf Commit `f6e361b`
-  (html_gadget 1.3, noch ohne Tag); Kickdown braucht weiterhin nur 1.2. Ab V1.3 lädt das
+  `html_gadget/include` (und `demo/boing.gif` fürs Archiv). Steht auf dem Tag
+  `v1.3` (Kickdown 1.3); Kickdown braucht weiterhin nur 1.2. Ab V1.3 lädt das
   Gadget nur relative Bildpfade; absolute auf echten Laufwerken lässt `src/imgpath.c`
   (`HTML_ImageHook`) zu, geprüft nur an der DOS-Liste, ohne Pakete an Handler. Das Mausrad
   scrollt in der Klasse selbst (`wheel()` in kickdown.c bleibt für ältere Intuition).

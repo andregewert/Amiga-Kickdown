@@ -2,7 +2,7 @@ Short:        Markdown editor with HTML preview
 Author:       André Gewert <agewert@ubergeek.de>
 Uploader:     André Gewert <agewert@ubergeek.de>
 Type:         text/edit
-Version:      1.2
+Version:      1.3
 Architecture: m68k-amigaos >= 3.2.0
 Requires:     AmigaOS 3.2, dev/gui/html_gadget.lha (1.2), AISS (toolbar)
 Distribution: Aminet
@@ -104,10 +104,11 @@ Contents
 
 History
 -------
-next version
+1.3 (20.12.2026)
  - with html_gadget 1.3 the preview still shows pictures with absolute
    paths (Work:Pictures/x.png), but only on drives and assigns, never on
    other devices such as CON: or PRT:
+ - classic icons with a transparent background (icon.library V44 and up)
 
 1.2 (13.11.2026)
  - mdtohtml ALL converts a whole drawer tree into HTML pages: links between
@@ -187,10 +188,11 @@ auch nach den gewünschten Sprachen fragt.
 
 Versionsgeschichte
 ------------------
-nächste Version
+1.3 (20.12.2026)
  - mit html_gadget 1.3 zeigt die Vorschau weiter Bilder mit absolutem Pfad
    (Work:Bilder/x.png), aber nur auf Laufwerken und Assigns, nie auf
    anderen Devices wie CON: oder PRT:
+ - klassische Icons mit durchsichtigem Hintergrund (ab icon.library V44)
 
 1.2 (13.11.2026)
  - mdtohtml ALL wandelt einen ganzen Verzeichnisbaum in HTML-Seiten um: Links
