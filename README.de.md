@@ -222,6 +222,19 @@ make icons          # Beispiel-Icons in icons/
 Die Amiga-Quellen sind ISO-8859-1 kodiert. Technische Hinweise für Entwickler stehen in
 `TECHNICAL.md`, die Konventionen in `CLAUDE.md`.
 
+## Autor
+
+**André Gewert**  
+Elisenstraße 4  
+23554 Lübeck  
+[agewert@ubergeek.de](mailto:agewert@ubergeek.de) · [www.ubergeek.de](https://www.ubergeek.de)
+
+Wer sich bedanken oder mich unterstützen möchte, schickt mir bitte eine Postkarte an die
+genannte Adresse.
+
+Der Code wurde weitgehend mit [Claude Code](https://claude.com/claude-code) (Anthropic)
+geschrieben. Konzept, Entscheidungen und Tests auf dem Amiga: André Gewert.
+
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE). md4c steht ebenfalls unter MIT (`md4c/LICENSE.md`).
