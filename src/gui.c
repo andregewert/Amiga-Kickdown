@@ -563,6 +563,8 @@ BOOL gui_open(Class *htmlclass, struct MsgPort *appport, struct Hook *apphook,
         /* Markdown as GitHub shows it: lines in tables, grey code */
         HTML_TableGrid,       TRUE,
         HTML_CodeStyle,       TRUE,
+        /* absolute picture paths on real drives (html_gadget 1.3) */
+        HTML_ImageHook,       (ULONG)image_hook(),
         /* htmlttf.gadget only, html.gadget ignores them */
         set->ttf && set->fontset[0] ? HTMLTTF_FontSet : TAG_IGNORE, (ULONG)set->fontset,
         set->ttf && set->fontsize > 0 ? HTMLTTF_Size : TAG_IGNORE, set->fontsize,

@@ -133,6 +133,10 @@ int prefs_dialog(struct Settings *s);
 BOOL prefs_open_classes(void);
 void prefs_cleanup(void);
 
+/* imgpath.c: HTML_ImageHook of the preview, absolute picture paths only on
+ * real drives (volumes, assigns, devices with a mounted volume) */
+struct Hook *image_hook(void);
+
 /* highlight.c */
 void highlight_colours(struct Screen *scr, const ULONG *rgb);
 void highlight_release(void);

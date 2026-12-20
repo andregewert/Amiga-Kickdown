@@ -59,7 +59,8 @@ Tested printers:
 * Headings get GitHub style anchors (`## Two Words` → `#two-words`), so tables of contents work.
 * Links: `#anchors` scroll the preview, links to `.md` files open them in the editor (`file.md#anchor`
   also scrolls to the anchor, `../` works), other
-  links are shown in the status line. Relative image paths are relative to the document's drawer.
+  links are shown in the status line. Relative image paths are relative to the document's drawer;
+  absolute ones (`Work:Pictures/x.png`) are shown if they are on a drive or an assign, not on other devices.
 * Open, Save, Save as, Export HTML; asks before discarding changes or replacing files.
 * Cut/Copy/Paste/Undo/Redo, select all; text selected in the preview can be copied, too.
 * Find and replace (*Edit/Find...*, Amiga-F) in a window next to the editor: case sensitive,

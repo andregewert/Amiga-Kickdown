@@ -104,6 +104,11 @@ Contents
 
 History
 -------
+next version
+ - with html_gadget 1.3 the preview still shows pictures with absolute
+   paths (Work:Pictures/x.png), but only on drives and assigns, never on
+   other devices such as CON: or PRT:
+
 1.2 (13.11.2026)
  - mdtohtml ALL converts a whole drawer tree into HTML pages: links between
    the files lead to the pages, other files are copied, dead links and
@@ -182,6 +187,11 @@ auch nach den gewünschten Sprachen fragt.
 
 Versionsgeschichte
 ------------------
+nächste Version
+ - mit html_gadget 1.3 zeigt die Vorschau weiter Bilder mit absolutem Pfad
+   (Work:Bilder/x.png), aber nur auf Laufwerken und Assigns, nie auf
+   anderen Devices wie CON: oder PRT:
+
 1.2 (13.11.2026)
  - mdtohtml ALL wandelt einen ganzen Verzeichnisbaum in HTML-Seiten um: Links
    zwischen den Dateien führen auf die Seiten, andere Dateien werden kopiert,

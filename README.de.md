@@ -62,7 +62,8 @@ Getestete Drucker:
   Inhaltsverzeichnisse funktionieren.
 * Links: `#anker` scrollen die Vorschau, Links auf `.md`-Dateien öffnen diese im Editor (`datei.md#anker`
   springt auch zum Anker, `../` funktioniert), andere
-  Links erscheinen in der Statuszeile. Relative Bildpfade beziehen sich auf die Schublade des Dokuments.
+  Links erscheinen in der Statuszeile. Relative Bildpfade beziehen sich auf die Schublade des Dokuments;
+  absolute (`Work:Bilder/x.png`) erscheinen, wenn sie auf einem Laufwerk oder Assign liegen, nicht auf anderen Devices.
 * Öffnen, Speichern, Speichern als, HTML exportieren; Rückfrage vor dem Verwerfen von Änderungen
   und vor dem Überschreiben.
 * Ausschneiden/Kopieren/Einfügen/Rückgängig/Wiederholen, alles markieren; Markierungen in der

@@ -268,6 +268,8 @@ static void update_preview(void)
     char *html;
     ULONG top = 0;
     BPTR dir, olddir = 0;
+    struct Process *me = (struct Process *)FindTask(NULL);
+    APTR oldwin;
 
     pending = 0;
     if (!(text = editor_text())) return;
@@ -279,10 +281,14 @@ static void update_preview(void)
     stale = FALSE;
 
     /* relative <img> paths are resolved against the current directory
-     * while the gadget loads the pictures                              */
+     * while the gadget loads the pictures; a picture on a disk that is
+     * not in the drive is left out instead of asking for it             */
     GetAttr(HTML_Top, gui.html, &top);
     if ((dir = doc_dir())) olddir = CurrentDir(dir);
+    oldwin = me->pr_WindowPtr;
+    me->pr_WindowPtr = (APTR)-1;
     SetGadgetAttrs((struct Gadget *)gui.html, gui.win, NULL, HTML_Text, (ULONG)html, TAG_DONE);
+    me->pr_WindowPtr = oldwin;
     SetGadgetAttrs((struct Gadget *)gui.html, gui.win, NULL, HTML_Top, top, TAG_DONE);
     if (dir) UnLock(CurrentDir(olddir));
     sync_rebuild(text, html);

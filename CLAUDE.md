@@ -50,9 +50,12 @@ Icons) kommen aus dem Submodule `amiga-devkit`:
   nach `mdconv.c`. `src/entity_stub.c` ersetzt md4cs `entity.c` (Entities bleiben wörtlich
   stehen, `MD_HTML_FLAG_VERBATIM_ENTITIES`).
 - `html_gadget/`: Git-Submodule (Amiga-HTML-Gadget); benutzt werden nur die Header aus
-  `html_gadget/include` (und `demo/boing.gif` fürs Archiv). Steht auf dem
-  Tag `v1.2` (Kickdown 1.1). Braucht Kickdown neue Attribute, das Submodule auf
-  ein neueres Tag/Commit setzen (`git -C html_gadget checkout <tag>`, dann `git add html_gadget`).
+  `html_gadget/include` (und `demo/boing.gif` fürs Archiv). Steht auf Commit `f6e361b`
+  (html_gadget 1.3, noch ohne Tag); Kickdown braucht weiterhin nur 1.2. Ab V1.3 lädt das
+  Gadget nur relative Bildpfade; absolute auf echten Laufwerken lässt `src/imgpath.c`
+  (`HTML_ImageHook`) zu, geprüft nur an der DOS-Liste, ohne Pakete an Handler. Das Mausrad
+  scrollt in der Klasse selbst (`wheel()` in kickdown.c bleibt für ältere Intuition).
+  Braucht Kickdown neue Attribute, das Submodule auf ein neueres Tag/Commit setzen (`git -C html_gadget checkout <tag>`, dann `git add html_gadget`).
   Nicht im Submodule ändern; Gadget-Änderungen gehören ins Projekt `~/Dokumente/html_gadget`.
 - `amiga-devkit/`: Git-Submodule mit `catcomp.py`, dem Icon-Werkzeug, `distlib.py`,
   `charcheck.mk` und den gemeinsamen Regeln (siehe oben).
