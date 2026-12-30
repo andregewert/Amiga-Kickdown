@@ -13,7 +13,7 @@ Icons) kommen aus dem Submodule `amiga-devkit`:
 
 - `src/mdconv.c`: gemeinsamer Konverter (reines ANSI-C, baut auch auf dem Host). Ruft md4c
   auf, vergibt Überschriften-IDs, setzt das Template zusammen.
-- `src/mdtohtml.c`: CLI (ReadArgs, dos.library). `src/fileio.c`: Datei-I/O für Kickdown und mdtohtml.
+- `src/mdtohtml.c`: CLI (ReadArgs, dos.library). `src/fileio.c`: Datei-I/O für alle Programme.
 - `src/mdtree.c`: `mdtohtml ALL` (ganzer Verzeichnisbaum, Links, Prüfungen), reines ANSI-C gegen
   die `mdfs_*`-Funktionen aus `mdtree.h`; `src/mdtree_dos.c` setzt sie mit der dos.library um,
   `test/hostfs.c` mit POSIX. Nur mdtohtml und mdtoguide binden das ein, Kickdown nicht. Die Links kommen über
