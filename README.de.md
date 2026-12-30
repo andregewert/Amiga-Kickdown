@@ -6,8 +6,9 @@ Markdown-Werkzeuge für AmigaOS 3.2 in C:
 
 * **Kickdown** – ReAction-basierter Markdown-Editor mit Live-HTML-Vorschau und PostScript-/PDF-Export sowie Bitmap-Druck
 * **mdtohtml** – Kommandozeilen-Konverter von Markdown nach HTML
+* **mdtoguide** – Kommandozeilen-Konverter von Markdown nach AmigaGuide
 
-Beide nutzen denselben Konverter auf Basis von [md4c](https://github.com/mity/md4c), einem
+Alle nutzen denselben Konverter auf Basis von [md4c](https://github.com/mity/md4c), einem
 schnellen, CommonMark-konformen Parser in C. Sie lösen den ARexx/MUI-Editor und das
 Free-Pascal-`mdtohtml` aus [PubAmiga](https://github.com/andregewert/PubAmiga) ab.
 
@@ -22,7 +23,7 @@ Free-Pascal-`mdtohtml` aus [PubAmiga](https://github.com/andregewert/PubAmiga) a
   (optional `htmlttf.gadget` für TrueType-Schriften)
 * [AISS](http://masonicons.info/) für die Toolbar-Bilder (Assign `TBIMAGES:`); ohne zeigen die Knöpfe Text
 
-`mdtohtml` braucht nur die dos.library und läuft auf jedem AmigaOS ab 2.0.
+`mdtohtml` und `mdtoguide` brauchen nur die dos.library und laufen auf jedem AmigaOS ab 2.0.
 
 Kickdown und mdtohtml sind darauf ausgelegt, auf echter Hardware und nicht nur im Emulator zu laufen. Ab einer 68030-CPU mit
 50 MHz scheint Kickdown recht ordentlich zu funktionieren, ab einem 68040 läuft er recht flüssig. Eine Grafikkarte ist
@@ -183,6 +184,35 @@ minimaler HTML-4-Rahmen benutzt. Kickdown verwendet das Template für Vorschau u
 ist es der Weg von der Seite hinauf zur Wurzel des Baums (`../` je Verzeichnis), sonst, also auch
 in Kickdown, ist es leer.
 
+## mdtoguide
+
+```
+mdtoguide FROM <datei.md|verzeichnis> TO <datei.guide> [TITLE <text>] [AUTHOR <name>] [VERSION <text>]
+          [WIDTH <n>] [SPLIT <ebene>] [DIALECT GitHub|CommonMark]
+```
+
+Aus einer Markdown-Datei oder einem ganzen Verzeichnis davon wird eine AmigaGuide-Datei, zum Beispiel
+das Handbuch eines Programms. Dasselbe Verzeichnis lässt sich mit `mdtohtml ALL` in HTML-Seiten umwandeln.
+
+| Option | Bedeutung |
+|---|---|
+| `FROM` | Markdown-Datei oder Verzeichnis |
+| `TO` | der Guide |
+| `TITLE` | Titel des Guides; Standard ist der Titel der ersten Seite |
+| `AUTHOR`, `VERSION` | werden in den Guide geschrieben; die Version zum Beispiel als `"1.0 (24.12.2026)"` |
+| `WIDTH` | Zeichen je Zeile, 40 bis 250 (Standard 74) |
+| `SPLIT` | Überschriften bis zu dieser Ebene bekommen eigene Seiten; 1: nur Dateien sind Seiten. Standard: 2 bei einer Datei, 1 bei einem Verzeichnis |
+| `DIALECT` | wie bei `mdtohtml` |
+
+* In einem Verzeichnis ist jede Datei eine Seite. Die Namen geben die Reihenfolge vor
+  (`2-edit.md` vor `10-print.md`), `index.md` ist die Seite ihres Verzeichnisses. Fehlt sie, gibt es dort
+  eine Seite mit einem Menü.
+* Der Knopf *Inhalt* zeigt alle Seiten als Baum.
+* Links zwischen den Dateien, auch auf Überschriften, funktionieren im Guide. Andere Links zeigen
+  ihre Adresse. Bilder werden nur genannt, von Roh-HTML bleibt nur der Text.
+* Der Guide ist ISO-8859-1, UTF-8-Texte werden umgewandelt. Tote Links und Zeichen, die es dort
+  nicht gibt, meldet das Programm als Warnungen (Rückgabewert 5).
+
 ## Sprachen
 
 Englisch ist eingebaut, Deutsch kommt als Katalog (`Catalogs/deutsch/Kickdown.catalog`).
@@ -213,7 +243,7 @@ und Python 3. md4c, die Header von html.gadget und die gemeinsamen Build-Werkzeu
 
 ```
 git clone --recursive <repository>     # oder: git submodule update --init
-make                # bin/Kickdown, bin/mdtohtml, Kataloge
+make                # bin/Kickdown, bin/mdtohtml, bin/mdtoguide, Kataloge
 make check          # Tests auf dem Host
 make dist           # Aminet-Archiv dist/Kickdown.lha
 make icons          # Beispiel-Icons in icons/

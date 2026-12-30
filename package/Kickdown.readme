@@ -9,9 +9,9 @@ Distribution: Aminet
 
 Kickdown is a Markdown editor for AmigaOS 3.2 with a live HTML preview,
 built with ReAction. mdtohtml converts Markdown files to HTML pages from
-the Shell. Both use md4c, a fast CommonMark compliant parser written in
-C, and understand GitHub flavoured Markdown: tables, strikethrough, task
-lists, autolinks and footnotes.
+the Shell, mdtoguide makes AmigaGuide files of them. All use md4c, a fast
+CommonMark compliant parser written in C, and understand GitHub flavoured
+Markdown: tables, strikethrough, task lists, autolinks and footnotes.
 
 Kickdown
 --------
@@ -69,15 +69,27 @@ A template is an HTML file with the placeholders $title$, $encoding$ and
 $body$, see Template.html. With ALL, $root$ is the way from a page up to the
 root of the tree, for pictures all pages share.
 
+mdtoguide
+---------
+   mdtoguide FROM <file.md|drawer> TO <file.guide> [TITLE <text>]
+             [AUTHOR <name>] [VERSION <text>] [WIDTH <n>] [SPLIT <level>]
+             [DIALECT GitHub|CommonMark]
+
+A Markdown file or a whole drawer of them becomes one AmigaGuide file with
+working links between the pages. Each file is a page, index.md the one of
+its drawer; SPLIT gives headings down to a level pages of their own (default:
+2 for a single file). UTF-8 texts are converted to ISO-8859-1.
+
 Installation
 ------------
 Double click Install: it copies Kickdown with the page template and the
-example into a drawer of your choice, mdtohtml to C:, the documentation,
-and the catalogs of the languages you select to LOCALE:Catalogs, with the
-icons you choose (classic, GlowIcons, NewIcons or Masonicons). Kickdown
-also runs directly from the archive. html.gadget must be installed in
-SYS:Classes/Gadgets/ or lie next to Kickdown. Set the default tool of your
-Markdown icons to Kickdown to open them with a double click.
+example into a drawer of your choice, mdtohtml and mdtoguide to C:, the
+documentation, and the catalogs of the languages you select to
+LOCALE:Catalogs, with the icons you choose (classic, GlowIcons, NewIcons or
+Masonicons). Kickdown also runs directly from the archive. html.gadget must
+be installed in SYS:Classes/Gadgets/ or lie next to Kickdown. Set the
+default tool of your Markdown icons to Kickdown to open them with a double
+click.
 
 Languages
 ---------
@@ -90,7 +102,8 @@ Contents
  Install              Installer script (English/German)
  Kickdown             the editor
  Catalogs/            translations (German)
- C/mdtohtml           the Shell converter
+ C/mdtohtml           the Shell converter to HTML
+ C/mdtoguide          the Shell converter to AmigaGuide
  Example.md           Markdown example
  Template.html        example page template
  Docs/                documentation (English README.md, German
@@ -104,6 +117,10 @@ Contents
 
 History
 -------
+1.4
+ - mdtoguide converts Markdown files, also whole drawers, into an AmigaGuide
+   file
+
 1.3 (20.12.2026)
  - with html_gadget 1.3 the preview still shows pictures with absolute
    paths (Work:Pictures/x.png), but only on drives and assigns, never on
@@ -168,8 +185,9 @@ Deutsch
 -------
 Kickdown ist ein Markdown-Editor für AmigaOS 3.2 mit Live-HTML-Vorschau,
 gebaut mit ReAction; mdtohtml wandelt Markdown-Dateien in der Shell in
-HTML-Seiten um. Beide verstehen GitHub-Markdown mit Tabellen,
-Durchstreichen, Aufgabenlisten, Autolinks und Fußnoten.
+HTML-Seiten um, mdtoguide in eine AmigaGuide-Datei. Alle verstehen
+GitHub-Markdown mit Tabellen, Durchstreichen, Aufgabenlisten, Autolinks und
+Fußnoten.
 
 Kickdown spricht Deutsch (Katalog Catalogs/deutsch) und Englisch.
 Editor und Vorschau stehen nebeneinander, der Editor hebt die
@@ -188,6 +206,10 @@ auch nach den gewünschten Sprachen fragt.
 
 Versionsgeschichte
 ------------------
+1.4
+ - mdtoguide wandelt Markdown-Dateien, auch ganze Verzeichnisse, in eine
+   AmigaGuide-Datei um
+
 1.3 (20.12.2026)
  - mit html_gadget 1.3 zeigt die Vorschau weiter Bilder mit absolutem Pfad
    (Work:Bilder/x.png), aber nur auf Laufwerken und Assigns, nie auf

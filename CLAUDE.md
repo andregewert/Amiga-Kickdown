@@ -1,6 +1,6 @@
 # Amiga-Kickdown – Hinweise für Claude
 
-Kickdown (ReAction-Markdown-Editor mit HTML-Vorschau) und mdtohtml (CLI) für AmigaOS 3.2,
+Kickdown (ReAction-Markdown-Editor mit HTML-Vorschau) sowie mdtohtml und mdtoguide (CLI) für AmigaOS 3.2,
 cross-kompiliert mit bebbos amiga-gcc. Überblick, Optionen und Build in `README.de.md`.
 Gestaltung und Arbeitsweise: `amiga-devkit/docs/ReAction-Styleguide.md` (verbindlich).
 
@@ -13,11 +13,15 @@ Icons) kommen aus dem Submodule `amiga-devkit`:
 
 - `src/mdconv.c`: gemeinsamer Konverter (reines ANSI-C, baut auch auf dem Host). Ruft md4c
   auf, vergibt Überschriften-IDs, setzt das Template zusammen.
-- `src/mdtohtml.c`: CLI (ReadArgs, dos.library). `src/fileio.c`: Datei-I/O für beide Programme.
+- `src/mdtohtml.c`: CLI (ReadArgs, dos.library). `src/fileio.c`: Datei-I/O für Kickdown und mdtohtml.
 - `src/mdtree.c`: `mdtohtml ALL` (ganzer Verzeichnisbaum, Links, Prüfungen), reines ANSI-C gegen
   die `mdfs_*`-Funktionen aus `mdtree.h`; `src/mdtree_dos.c` setzt sie mit der dos.library um,
-  `test/hosttree.c` mit POSIX. Nur mdtohtml bindet das ein, Kickdown nicht. Die Links kommen über
+  `test/hostfs.c` mit POSIX. Nur mdtohtml und mdtoguide binden das ein, Kickdown nicht. Die Links kommen über
   `MDConvOptions.link_func` aus `mdconv.c`; ohne diese Funktion bleibt die Ausgabe wie sie ist.
+- `src/mdguide.c`: Markdown nach AmigaGuide (eine Datei oder ein Baum wird ein Guide), reines ANSI-C
+  direkt auf den Callbacks von md4c, ohne HTML dazwischen; Pfade und Dateisystem aus `mdtree.h`,
+  Reihenfolge mit `natsort.c` aus dem Devkit. Bricht selbst um, weil Links auf Überschriften deren
+  Zeile brauchen. `src/mdtoguide.c`: die CLI dazu.
 - `src/kickdown.c`: Programmlogik des Editors, `src/gui.c`: Fenster, Menü, Speedbar,
   `src/sync.c`: Scroll-Synchronisation (Überschriften als Fixpunkte, Umbruch des Editors wird
   geschätzt und an `GA_TEXTEDITOR_Prop_Entries` kalibriert), `src/highlight.c`: Syntax-Hook,
@@ -115,7 +119,8 @@ Keine Implementierungsdetails in die READMEs.
   `test/hosthl` (Highlighting, Vergleich mit `test/<name>.hl`) und `test/hostset` (Schreiben und
   Lesen der Tooltypes: fremde Einträge und NewIcons-Block müssen erhalten bleiben) und
   `test/hostfmt` (Formatierungsbefehle) und `test/hosttree` (`mdtohtml ALL` auf einem kleinen
-  Baum unter `build/test/tree`).
+  Baum unter `build/test/tree`) und `test/hostguide` (mdtoguide: Einzelfälle, ein Baum und
+  `test/features.md` gegen `test/features.guide`).
   Neue `test/*.md` werden automatisch mitgetestet.
 
 ## Icons und Aminet-Paket

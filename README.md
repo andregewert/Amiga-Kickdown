@@ -6,8 +6,9 @@ Markdown tools for AmigaOS 3.2, written in C:
 
 * **Kickdown** – a ReAction based Markdown editor with live HTML preview, PostScript/PDF export and bitmap printing
 * **mdtohtml** – a command line converter from Markdown to HTML
+* **mdtoguide** – a command line converter from Markdown to AmigaGuide
 
-Both share the same converter built on [md4c](https://github.com/mity/md4c), a fast
+All share the same converter built on [md4c](https://github.com/mity/md4c), a fast
 CommonMark compliant parser written in C. They replace the earlier ARexx/MUI editor and the
 Free Pascal based `mdtohtml` from [PubAmiga](https://github.com/andregewert/PubAmiga).
 
@@ -22,7 +23,7 @@ Free Pascal based `mdtohtml` from [PubAmiga](https://github.com/andregewert/PubA
   (optionally `htmlttf.gadget` for TrueType fonts)
 * [AISS](http://masonicons.info/) for the toolbar images (`TBIMAGES:` assign); without it the buttons show text
 
-`mdtohtml` only needs dos.library and runs on any AmigaOS from 2.0.
+`mdtohtml` and `mdtoguide` only need dos.library and run on any AmigaOS from 2.0.
 
 Kickdown and mdtohtml are meant to run on real hardware, not only in an emulator. From a 68030 CPU
 at 50 MHz Kickdown seems to work quite well, from a 68040 it runs quite smoothly. A graphics card is
@@ -175,6 +176,34 @@ is used. Kickdown uses the template for the preview and the export.
 is the way from the page up to the root of the tree (`../` per drawer), otherwise, and so also in
 Kickdown, it is empty.
 
+## mdtoguide
+
+```
+mdtoguide FROM <file.md|drawer> TO <file.guide> [TITLE <text>] [AUTHOR <name>] [VERSION <text>]
+          [WIDTH <n>] [SPLIT <level>] [DIALECT GitHub|CommonMark]
+```
+
+A Markdown file or a whole drawer of them becomes one AmigaGuide file, for example the manual of
+a program. The same drawer can be turned into HTML pages with `mdtohtml ALL`.
+
+| Option | Meaning |
+|---|---|
+| `FROM` | Markdown file or drawer |
+| `TO` | the guide |
+| `TITLE` | title of the guide; default the title of the first page |
+| `AUTHOR`, `VERSION` | written into the guide; the version for example as `"1.0 (24.12.2026)"` |
+| `WIDTH` | characters per line, 40 to 250 (default 74) |
+| `SPLIT` | headings down to this level get pages of their own; 1: only files are pages. Default: 2 for a file, 1 for a drawer |
+| `DIALECT` | as for `mdtohtml` |
+
+* In a drawer each file is a page. The names give the order (`2-edit.md` before `10-print.md`),
+  `index.md` is the page of its drawer. A drawer without one gets a page with a menu.
+* The button *Contents* shows all pages as a tree.
+* Links between the files, also to a heading, work in the guide. Other links show their address.
+  Pictures are named only. Of raw HTML only the text remains.
+* The guide is ISO-8859-1, UTF-8 texts are converted. Dead links and characters that do not exist
+  there are reported as warnings (return code 5).
+
 ## Languages
 
 English is built in, German comes as catalog (`Catalogs/deutsch/Kickdown.catalog`). Kickdown
@@ -205,7 +234,7 @@ and Python 3. md4c, the html.gadget headers and the shared build tools
 
 ```
 git clone --recursive <repository>     # or: git submodule update --init
-make                # bin/Kickdown, bin/mdtohtml, catalogs
+make                # bin/Kickdown, bin/mdtohtml, bin/mdtoguide, catalogs
 make check          # tests on the host
 make dist           # Aminet archive dist/Kickdown.lha
 make icons          # sample icons in icons/

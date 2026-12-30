@@ -74,7 +74,8 @@ def main():
         copy(b('bin', 'Catalogs', lang, 'Kickdown.catalog'), os.path.join(PKG, 'Catalogs', lang, 'Kickdown.catalog'))
     copy(b('LICENSE'), os.path.join(PKG, 'LICENSE'))
     copy(b('bin', 'Kickdown'), os.path.join(PKG, 'Kickdown'))
-    copy(b('bin', 'mdtohtml'), os.path.join(PKG, 'C', 'mdtohtml'))
+    for tool in ('mdtohtml', 'mdtoguide'):
+        copy(b('bin', tool), os.path.join(PKG, 'C', tool))
     copy(b('test', 'features.md'), os.path.join(PKG, 'Example.md'))
     copy(b('html_gadget', 'demo', 'boing.gif'), os.path.join(PKG, 'boing.gif'))
     copy(b('test', 'template.html'), os.path.join(PKG, 'Template.html'))
@@ -92,7 +93,7 @@ def main():
     # sources in the same layout as the repository, so "make" works there
     src = os.path.join(PKG, 'Source')
     for d in ('src', 'test', 'tools', 'package', 'catalogs'):
-        copytree(b(d), os.path.join(src, d), ignore=('__pycache__', 'hostconv', 'hostsync', 'hosthl', 'hostset', 'hostfmt', 'hosttree'))
+        copytree(b(d), os.path.join(src, d), ignore=('__pycache__', 'hostconv', 'hostsync', 'hosthl', 'hostset', 'hostfmt', 'hosttree', 'hostguide'))
     for f in ('Makefile', 'README.md', 'README.de.md', 'TECHNICAL.md', 'LICENSE', 'CLAUDE.md', 'screenshot-amiga.png'):
         copy(b(f), os.path.join(src, f))
     for png in ('preview.png', 'masonicons.png'):

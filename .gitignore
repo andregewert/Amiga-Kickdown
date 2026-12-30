@@ -8,6 +8,7 @@ test/hosthl
 test/hostset
 test/hostfmt
 test/hosttree
+test/hostguide
 *.o
 *.debug
 

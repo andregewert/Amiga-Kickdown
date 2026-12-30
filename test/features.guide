@@ -1,0 +1,92 @@
+@database "features.guide"
+
+@node "MAIN" "Markdown-Beispiel für Kickdown"
+@toc "Contents"
+@{b}@{u}Markdown-Beispiel für Kickdown@{ub}@{uu}
+
+Dieses Dokument zeigt, was @{b}Kickdown@{ub} und @{b}mdtohtml@{ub} darstellen. Umlaute (äöü
+ÄÖÜ ß) bleiben in ISO-8859-1 erhalten, Entities wie © und ä auch.
+
+  @{" Textauszeichnung " link "textauszeichnung"}
+  @{" Listen " link "listen"}
+  @{" Zitat und Code " link "zitat-und-code"}
+  @{" Tabelle " link "tabelle"}
+  @{" Links und Bilder " link "links-und-bilder"}
+@endnode
+
+@node "textauszeichnung" "Textauszeichnung"
+@toc "Contents"
+@{b}Textauszeichnung@{ub}
+
+@{i}kursiv@{ui}, @{b}fett@{ub}, @{b}@{i}beides@{ub}@{ui}, durchgestrichen und @{b}Code@{ub}. Ein Zeilenumbruch mit zwei
+Leerzeichen
+am Zeilenende.
+@endnode
+
+@node "listen" "Listen"
+@toc "Contents"
+@{b}Listen@{ub}
+
+- Punkt eins
+- Punkt zwei
+  1. verschachtelt
+  2. nummeriert
+- Punkt drei
+
+[x] erledigt
+[ ] offen
+@endnode
+
+@node "zitat-und-code" "Zitat und Code"
+@toc "Contents"
+@{b}Zitat und Code@{ub}
+
+| Ein Zitat über zwei Zeilen.
+
+  int main(void)
+  {
+      return 0;
+  }
+
+  eingerückter Code
+@endnode
+
+@node "tabelle" "Tabelle"
+@toc "Contents"
+@{b}Tabelle@{ub}
+
+@{b}Links@{ub}  @{b}Mitte@{ub}  @{b}Rechts@{ub}
+-----  -----  ------
+a        b         c
+1        2         3
+@endnode
+
+@node "links-und-bilder" "Links und Bilder"
+@toc "Contents"
+@{b}Links und Bilder@{ub}
+
+Aminet (http://aminet.net), https://www.ubergeek.de, www.amiga.org, @{"Anker" link "tabelle"}
+und ein Bild: [Boing]
+
+Fußnote[1].
+
+--------------------------------------------------------------------------
+
+Eingebettetes HTML wird durchgereicht.
+
+--------------------
+
+[1] Der Text der Fußnote.
+@endnode
+
+@node "Contents" "Markdown-Beispiel für Kickdown"
+@toc "MAIN"
+@{b}Markdown-Beispiel für Kickdown@{ub}
+
+  @{" Markdown-Beispiel für Kickdown " link "MAIN"}
+  @{" Textauszeichnung " link "textauszeichnung"}
+  @{" Listen " link "listen"}
+  @{" Zitat und Code " link "zitat-und-code"}
+  @{" Tabelle " link "tabelle"}
+  @{" Links und Bilder " link "links-und-bilder"}
+@endnode

@@ -1,4 +1,4 @@
-# Amiga-Kickdown - Kickdown (ReAction Markdown editor) and mdtohtml
+# Amiga-Kickdown - Kickdown (ReAction Markdown editor), mdtohtml and mdtoguide
 # Cross build with bebbo's amiga-gcc (m68k-amigaos-gcc) and NDK 3.2.
 
 PREFIX  ?= /opt/amiga
@@ -25,19 +25,20 @@ endif
 CATCOMP := $(DEVKIT)/tools/catcomp.py
 
 CFLAGS  := $(CPU) -Os -noixemul -fno-common -Wall -Wextra -Wno-unused-parameter \
-           -Wno-pointer-sign -I$(HTMLINC) -Isrc $(MDDEFS)
+           -Wno-pointer-sign -I$(HTMLINC) -Isrc -I$(DEVKIT)/src $(MDDEFS)
 MD4CFLAGS := $(CPU) -Os -noixemul -fno-common -DMD4C_USE_ASCII
 
 CONVOBJ := $(B)/mdconv.o $(B)/md4c.o $(B)/md4c-html.o $(B)/entity_stub.o $(B)/fileio.o
 EDITOBJ := $(B)/kickdown.o $(B)/gui.o $(B)/sync.o $(B)/highlight.o $(B)/settings.o $(B)/prefswin.o $(B)/dialog.o $(B)/find.o $(B)/locale.o $(B)/format.o $(B)/mdformat.o $(B)/splash.o $(B)/printwin.o $(B)/imgpath.o $(CONVOBJ)
 TOOLOBJ := $(B)/mdtohtml.o $(B)/mdtree.o $(B)/mdtree_dos.o $(CONVOBJ)
+GUIDEOBJ := $(B)/mdtoguide.o $(B)/mdguide.o $(B)/natsort.o $(B)/mdtree.o $(B)/mdtree_dos.o $(CONVOBJ)
 
 # translations: catalogs/<language>.ct -> bin/Catalogs/<language>/Kickdown.catalog
 # (Kickdown finds them through PROGDIR:Catalogs, so bin/ works as it is)
 LANGUAGES := $(basename $(notdir $(wildcard catalogs/*.ct)))
 CATALOGS  := $(foreach l,$(LANGUAGES),$(O)/Catalogs/$(l)/Kickdown.catalog)
 
-all: charcheck $(O)/Kickdown $(O)/mdtohtml $(CATALOGS)
+all: charcheck $(O)/Kickdown $(O)/mdtohtml $(O)/mdtoguide $(CATALOGS)
 
 # the built-in strings; src/strings.h is in git, so building needs no Python
 # as long as catalogs/Kickdown.cd is not changed
@@ -59,7 +60,11 @@ $(B)/md4c-html.o: $(MD4C)/md4c-html.c $(MD4C)/md4c-html.h $(MD4C)/md4c.h
 	@mkdir -p $(B)
 	$(CC) $(MD4CFLAGS) -c $< -o $@
 
-$(B)/%.o: src/%.c src/kickdown.h src/strings.h src/settings.h src/mdconv.h src/mdformat.h src/mdtree.h src/fileio.h $(MD4C)/md4c.c $(HTMLINC)/gadgets/html.h
+$(B)/%.o: src/%.c src/kickdown.h src/strings.h src/settings.h src/mdconv.h src/mdformat.h src/mdtree.h src/mdguide.h src/fileio.h $(MD4C)/md4c.c $(HTMLINC)/gadgets/html.h
+	@mkdir -p $(B)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(B)/natsort.o: $(DEVKIT)/src/natsort.c $(DEVKIT)/src/natsort.h
 	@mkdir -p $(B)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -73,11 +78,16 @@ $(O)/mdtohtml: $(TOOLOBJ)
 	$(CC) $(CPU) -noixemul -Wl,-u,___stkinit -o $@.debug $(TOOLOBJ)
 	$(STRIP) -o $@ $@.debug
 
+$(O)/mdtoguide: $(GUIDEOBJ)
+	@mkdir -p $(O)
+	$(CC) $(CPU) -noixemul -Wl,-u,___stkinit -o $@.debug $(GUIDEOBJ)
+	$(STRIP) -o $@ $@.debug
+
 # Amiga sources and texts must be ISO-8859-1: "make charcheck" refuses UTF-8
 # sequences (amiga-devkit/make/charcheck.mk).
 # Not checked: README*.md, CLAUDE.md, tools/*.py, test/utf8.* (UTF-8) and the
 # submodules.
-LATIN1  := $(filter-out test/utf8.%,$(wildcard src/*.c src/*.h catalogs/* test/*.md test/*.html test/*.expected test/*.hl \
+LATIN1  := $(filter-out test/utf8.%,$(wildcard src/*.c src/*.h catalogs/* test/*.md test/*.html test/*.expected test/*.guide test/*.hl \
            package/* LICENSE Makefile))
 include $(DEVKIT)/make/charcheck.mk
 
@@ -105,13 +115,20 @@ test/hostfmt: test/hostfmt.c src/mdformat.c src/mdformat.h
 	cc -g -Wall -Wextra -fsanitize=address,undefined -Isrc -o $@ test/hostfmt.c src/mdformat.c
 
 # host test of the directory mode (src/mdtree.c with POSIX file functions)
-test/hosttree: test/hosttree.c src/mdtree.c src/mdtree.h src/mdconv.c src/mdconv.h src/entity_stub.c $(MD4C)/md4c.c $(MD4C)/md4c-html.c
+test/hosttree: test/hosttree.c test/hostfs.c src/mdtree.c src/mdtree.h src/mdconv.c src/mdconv.h src/entity_stub.c $(MD4C)/md4c.c $(MD4C)/md4c-html.c
 	cc -g -Wall -fsanitize=address,undefined -Isrc $(MDDEFS) -o $@ \
-		test/hosttree.c src/mdtree.c src/mdconv.c src/entity_stub.c $(MD4C)/md4c.c $(MD4C)/md4c-html.c
+		test/hosttree.c test/hostfs.c src/mdtree.c src/mdconv.c src/entity_stub.c $(MD4C)/md4c.c $(MD4C)/md4c-html.c
+
+# host test of the guides (src/mdguide.c); test/features.md must give
+# test/features.guide
+GUIDESRC := test/hostguide.c test/hostfs.c src/mdguide.c src/mdtree.c src/mdconv.c src/entity_stub.c \
+            $(DEVKIT)/src/natsort.c $(MD4C)/md4c.c $(MD4C)/md4c-html.c
+test/hostguide: $(GUIDESRC) src/mdguide.h src/mdtree.h src/mdconv.h
+	cc -g -Wall -Wextra -fsanitize=address,undefined -Isrc -I$(DEVKIT)/src $(MDDEFS) -o $@ $(GUIDESRC)
 
 CHECKS  := $(wildcard test/*.md)
 
-check: test/hostconv test/hostsync test/hosthl test/hostset test/hostfmt test/hosttree
+check: test/hostconv test/hostsync test/hosthl test/hostset test/hostfmt test/hosttree test/hostguide
 	@mkdir -p $(B)/test; fail=0; \
 	for f in $(CHECKS); do n=$$(basename $$f .md); \
 		if ./test/hostconv $$f test/template.html > $(B)/test/$$n.out && \
@@ -128,14 +145,18 @@ check: test/hostconv test/hostsync test/hosthl test/hostset test/hostfmt test/ho
 	./test/hostfmt || fail=1; \
 	rm -rf $(B)/test/tree; mkdir -p $(B)/test/tree; \
 	./test/hosttree $(B)/test/tree || fail=1; \
+	./test/hostguide test/features.md $(B)/test/features.guide && \
+		diff -u test/features.guide $(B)/test/features.guide || fail=1; \
+	rm -rf $(B)/test/guide; mkdir -p $(B)/test/guide; \
+	./test/hostguide $(B)/test/guide || fail=1; \
 	exit $$fail
 
 # accept the current output as reference after an intended change
-check-update: test/hostconv test/hosthl
+check-update: test/hostconv test/hosthl test/hostguide
 	@for f in $(CHECKS); do n=$$(basename $$f .md); \
 		./test/hostconv $$f test/template.html > test/$$n.expected && echo "updated test/$$n.expected"; \
 		./test/hosthl $$f > test/$$n.hl && echo "updated test/$$n.hl"; \
-	done
+	done; ./test/hostguide test/features.md test/features.guide
 
 # sample icons of every style (icons/<Style>/*.info) and icons/preview.png
 icons:
@@ -149,6 +170,6 @@ dist: all
 	python3 tools/mkdist.py
 
 clean:
-	rm -rf $(B) $(O) dist test/hostconv test/hostsync test/hosthl test/hostset test/hostfmt test/hosttree
+	rm -rf $(B) $(O) dist test/hostconv test/hostsync test/hosthl test/hostset test/hostfmt test/hosttree test/hostguide
 
 .PHONY: all clean check check-update dist icons md4cversion
