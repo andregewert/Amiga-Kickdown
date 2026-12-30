@@ -85,8 +85,8 @@ Installation
 Double click Install: it copies Kickdown with the page template and the
 example into a drawer of your choice, mdtohtml and mdtoguide to C:, the
 documentation, and the catalogs of the languages you select to
-LOCALE:Catalogs, with the icons you choose (classic, GlowIcons, NewIcons or
-Masonicons). Kickdown also runs directly from the archive. html.gadget must
+LOCALE:Catalogs, with the icons you choose (Classic, Modern Icons, NewIcons
+or Masonicons). Kickdown also runs directly from the archive. html.gadget must
 be installed in SYS:Classes/Gadgets/ or lie next to Kickdown. Set the
 default tool of your Markdown icons to Kickdown to open them with a double
 click.
@@ -94,8 +94,8 @@ click.
 Languages
 ---------
 Kickdown speaks English (built in) and German (Catalogs/deutsch). New
-translations: Source/catalogs/Kickdown.cd lists all strings, a translation
-is a .ct file as for CatComp or FlexCat.
+translations: catalogs/Kickdown.cd in the repository lists all strings, a
+translation is a .ct file as for CatComp or FlexCat.
 
 Contents
 --------
@@ -108,18 +108,32 @@ Contents
  Template.html        example page template
  Docs/                documentation (English README.md, German
                       README.de.md)
- Icons/               the archive's icons as GlowIcons, NewIcons and
-                      Masonicons (and the classic ones); double click
-                      UseGlowIcons, UseNewIcons, UseMasonicons or
+ Icons/               the archive's icons as Masonicons, Modern Icons,
+                      NewIcons and classic ones; double click
+                      UseMasonicons, UseModernIcons, UseNewIcons or
                       UseClassic to switch
- Source/              complete source code (C, cross compiled with
-                      bebbo's amiga-gcc and NDK 3.2), including md4c
+ Licenses/            the licence of md4c
+
+Source code
+-----------
+https://github.com/andregewert/Amiga-Kickdown
+Please clone it with git clone --recursive, as it uses submodules.
+
+Icons
+-----
+The Masonicons, preset for all files of this package, were made by
+Martin "Mason" Merz: http://www.masonicons.info/
+Many thanks for them! They are used with his kind permission and are not
+covered by the MIT License, see Icons/Masonicons/AUTHOR.
 
 History
 -------
 1.4
  - mdtoguide converts Markdown files, also whole drawers, into an AmigaGuide
    file
+ - the Masonicons are next to the files of the archive; the set GlowIcons is
+   now called Modern Icons
+ - the sources are no longer in the archive, but on GitHub
 
 1.3 (20.12.2026)
  - with html_gadget 1.3 the preview still shows pictures with absolute
@@ -179,7 +193,7 @@ License
 -------
 MIT License, see LICENSE.
 md4c: Copyright (c) 2016-2026 Martin Mitas, MIT License, see
-Source/md4c/LICENSE.md.
+Licenses/md4c.license.
 
 Deutsch
 -------
@@ -204,11 +218,26 @@ und AISS für die Toolbar-Bilder. Ausführliche deutsche Dokumentation:
 Docs/README.de.md. Installation mit dem Installer-Skript Install, das
 auch nach den gewünschten Sprachen fragt.
 
+Quellcode
+---------
+https://github.com/andregewert/Amiga-Kickdown
+Bitte mit git clone --recursive klonen, da Submodule benutzt werden.
+
+Icons
+-----
+Die Masonicons, voreingestellt für alle Dateien dieses Pakets, hat
+Martin "Mason" Merz gestaltet: http://www.masonicons.info/
+Vielen Dank dafür! Sie werden mit seiner freundlichen Genehmigung benutzt
+und stehen nicht unter der MIT-Lizenz, siehe Icons/Masonicons/AUTHOR.
+
 Versionsgeschichte
 ------------------
 1.4
  - mdtoguide wandelt Markdown-Dateien, auch ganze Verzeichnisse, in eine
    AmigaGuide-Datei um
+ - die Masonicons liegen neben den Dateien des Archivs; der Satz GlowIcons
+   heißt jetzt Modern Icons
+ - die Quellen liegen nicht mehr im Archiv, sondern auf GitHub
 
 1.3 (20.12.2026)
  - mit html_gadget 1.3 zeigt die Vorschau weiter Bilder mit absolutem Pfad

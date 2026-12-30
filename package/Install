@@ -9,7 +9,7 @@
 ;
 ; Icons: the user chooses one of the sets in Icons/<Style>/ (default: the
 ; Masonicons, in the style of AmigaOS 3.2 by the same artist), the files are
-; copied without the classic icons next to them. Kickdown.info holds the
+; copied without the icons next to them. Kickdown.info holds the
 ; user's settings as tool types: if it is there already, the user chooses to
 ; keep it or to take the one of the chosen set.
 ;
@@ -62,9 +62,9 @@
                 (prompt (select #l "Which icons do you want? The Masonicons were made by Martin \"Mason\" Merz."
                                    "Welche Icons möchten Sie? Die Masonicons stammen von Martin \"Mason\" Merz."))
                 (help @askchoice-help)
-                (choices "Classic" "GlowIcons" "NewIcons" "Masonicons")
+                (choices "Classic" "Modern Icons" "NewIcons" "Masonicons")
                 (default 3)))
-        (set #set (tackon "Icons" (select #style "Classic" "GlowIcons" "NewIcons" "Masonicons")))
+        (set #set (tackon "Icons" (select #style "Classic" "ModernIcons" "NewIcons" "Masonicons")))
         (set #dest
             (askdir
                 (prompt (select #l "Where should Kickdown go? A drawer \"Kickdown\" will be created there."

@@ -3,7 +3,7 @@
 #
 # Copyright (c) 2026 André Gewert <agewert@ubergeek.de>, MIT License
 #
-# The icon writer (classic 4 colour icons, GlowIcons, NewIcons) and the
+# The icon writer (classic 4 colour icons, Modern Icons, NewIcons) and the
 # motifs drawer, readme, license, install and tiles come from
 # amiga-devkit/tools/amigaicons.py (git submodule). This file adds the
 # motifs of Kickdown and of Markdown documents and registers them there.
@@ -64,7 +64,7 @@ def pic_markdown():
     return c
 
 
-# --------------------------------------------- GlowIcons / NewIcons motifs ---
+# --------------------------------------------- Modern Icons / NewIcons motifs ---
 
 def mark(s, c, x, y):
     """ the Markdown mark, 17 x 10 """

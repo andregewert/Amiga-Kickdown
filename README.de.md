@@ -226,12 +226,12 @@ CatComp und FlexCat, z. B. als Kopie von `deutsch.ct`) und eine Auswahl in `pack
 ## Icons
 
 Der Installer fragt, welche Icons Sie möchten (vorgewählt: Masonicons, passend zu AmigaOS 3.2).
-Das Archiv hat klassische Icons; vollständige Sätze im **GlowIcons**- und **NewIcons**-Stil und
-die **Masonicons** von Martin „Mason“ Merz (mit freundlicher Genehmigung,
-[masonicons.info](http://www.masonicons.info/)) liegen in `Icons/` (Doppelklick auf
-`UseGlowIcons`, `UseNewIcons`, `UseMasonicons` oder `UseClassic`).
+Das Archiv hat die **Masonicons** von Martin „Mason“ Merz (mit freundlicher Genehmigung,
+[masonicons.info](http://www.masonicons.info/)). Vollständige Sätze aller Stile, auch **Modern Icons**,
+**NewIcons** und klassische, liegen in `Icons/` (Doppelklick auf `UseMasonicons`, `UseModernIcons`,
+`UseNewIcons` oder `UseClassic`).
 
-![Icon-Stile: klassisch, GlowIcons, NewIcons (normal und ausgewählt)](icons/preview.png)
+![Icon-Stile: klassisch, Modern Icons, NewIcons (normal und ausgewählt)](icons/preview.png)
 
 ![Masonicons: Schublade, Kickdown, Markdown-Dokument, Template, Readme, Lizenz, Installer (normal und ausgewählt)](icons/masonicons.png)
 

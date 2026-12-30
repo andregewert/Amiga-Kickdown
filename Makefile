@@ -10,8 +10,7 @@ O       := bin
 
 # md4c (git submodule) works byte by byte: Latin-1 and UTF-8 pass unchanged
 MD4C    := md4c/src
-# md4c/VERSION exists in the source archive (no git there)
-MD4CVER := $(shell cat md4c/VERSION 2>/dev/null || git -C md4c describe --tags 2>/dev/null | sed 's/^release-//;s/^v//')
+MD4CVER := $(shell git -C md4c describe --tags 2>/dev/null | sed 's/^release-//;s/^v//')
 MDDEFS  := -DMD4C_USE_ASCII -I$(MD4C) '-DMD4C_VERSION_STR="$(MD4CVER)"'
 
 # public headers of html.gadget (git submodule)
@@ -162,9 +161,6 @@ check-update: test/hostconv test/hosthl test/hostguide
 icons:
 	python3 tools/icons.py
 
-md4cversion:
-	@echo $(MD4CVER)
-
 # Aminet archive dist/Kickdown.lha (+ Kickdown.readme), see tools/mkdist.py
 dist: all
 	python3 tools/mkdist.py
@@ -172,4 +168,4 @@ dist: all
 clean:
 	rm -rf $(B) $(O) dist test/hostconv test/hostsync test/hosthl test/hostset test/hostfmt test/hosttree test/hostguide
 
-.PHONY: all clean check check-update dist icons md4cversion
+.PHONY: all clean check check-update dist icons
