@@ -194,6 +194,7 @@ History
    FORMATBUTTONS replaces NOFORMATBUTTONS)
  - settings window: the category list is as wide as its longest entry,
    a bar between list and page adjusts the split
+
 1.0 (03.10.2026)
  - first release
 
@@ -305,6 +306,7 @@ Versionsgeschichte
    NOFORMATBUTTONS)
  - Einstellungsfenster: die Kategorienliste ist so breit wie ihr längster
    Eintrag, ein Balken zwischen Liste und Seite verschiebt die Aufteilung
+
 1.0 (03.10.2026)
  - erste Veröffentlichung
 
