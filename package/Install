@@ -87,7 +87,9 @@
                 (prompt (select #l
                     "There is an icon of Kickdown in this drawer already. It holds your settings as tool types. Keep it, or replace it with the chosen icon?"
                     "In dieser Schublade liegt bereits ein Icon von Kickdown. Es enthält Ihre Einstellungen als Tooltypes. Behalten oder durch das gewählte Icon ersetzen?"))
-                (help @askbool-help)
+                (help (select #l
+                    "Keep: your settings stay, and so does the icon of Kickdown with the old picture. All other icons are replaced.\n\nReplace: the icon gets the picture you have chosen. Settings in the old tool types are lost."
+                    "Behalten: Ihre Einstellungen bleiben, ebenso das Icon von Kickdown mit dem alten Bild. Alle anderen Icons werden ersetzt.\n\nErsetzen: Das Icon bekommt das gewählte Bild. Einstellungen in den alten Tooltypes gehen verloren."))
                 (choices (select #l "Keep" "Behalten") (select #l "Replace" "Ersetzen"))
                 (default 1)))))
 
