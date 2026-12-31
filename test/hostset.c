@@ -26,14 +26,18 @@ typedef const unsigned char *CONST_STRPTR;
 #define MEMF_CLEAR 0x10000
 #define ACCESS_READ (-2)
 #define WBTOOL 3
+#define NO_ICON_POSITION 0x8000000L
+#define ERROR_NO_FREE_STORE 103
+#define ERROR_OBJECT_NOT_FOUND 205
+#define ERROR_OBJECT_WRONG_TYPE 212
 
-struct Library { UWORD lib_Version; };
-struct DiskObject { STRPTR *do_ToolTypes; };
-static struct Library iconbase = { 44 };
-static struct Library *IconBase = &iconbase;
+struct DiskObject { STRPTR *do_ToolTypes; LONG do_CurrentX, do_CurrentY; };
+static LONG ioerr;
 
 static APTR AllocVec(ULONG size, ULONG flags) { return flags & MEMF_CLEAR ? calloc(1, size) : malloc(size); }
 static void FreeVec(APTR p) { free(p); }
+static LONG IoErr(void) { return ioerr; }
+static LONG SetIoErr(LONG e) { LONG old = ioerr; ioerr = e; return old; }
 static BPTR Lock(STRPTR n, LONG m) { (void)n; (void)m; return 1; }
 static void UnLock(BPTR l) { (void)l; }
 static BOOL NameFromLock(BPTR l, STRPTR buf, LONG len) { (void)l; snprintf((char *)buf, len, "Work:Kickdown"); return TRUE; }
@@ -86,7 +90,6 @@ static struct DiskObject *GetDiskObject(STRPTR name)
     memcpy(d->do_ToolTypes, icon, nicon * sizeof(STRPTR));
     return d;
 }
-static struct DiskObject *GetDiskObjectNew(STRPTR n) { return GetDiskObject(n); }
 static struct DiskObject *GetDefDiskObject(LONG t) { (void)t; return GetDiskObject(NULL); }
 static void FreeDiskObject(struct DiskObject *d) { free(d->do_ToolTypes); free(d); }
 static BOOL PutDiskObject(STRPTR name, struct DiskObject *d)
@@ -105,6 +108,7 @@ static BOOL PutDiskObject(STRPTR name, struct DiskObject *d)
     return TRUE;
 }
 
+#include "icontypes.c"
 #include "../src/settings.c"
 
 static int failed;

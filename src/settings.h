@@ -83,7 +83,7 @@ void settings_from_tooltypes(struct Settings *s, CONST_STRPTR *tt, BPTR dir);
 BOOL settings_load_icon(struct Settings *s, CONST_STRPTR name);
 
 /* Writes the settings into the tool types of 'name', other tool types
- * (NewIcons images, comments) stay as they are. FALSE on error.        */
+ * (NewIcons images, comments) stay as they are. FALSE on error (IoErr()). */
 BOOL settings_save_icon(const struct Settings *s, CONST_STRPTR name);
 
 #endif /* SETTINGS_H */

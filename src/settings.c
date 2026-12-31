@@ -1,17 +1,14 @@
 /*
  * Kickdown - settings, stored as tool types of the program icon
  *
- * Writing replaces only our own tool types. A setting with its default
- * value is written as a disabled entry "(KEY=...)" if the icon had it
- * before, so the icon keeps showing what can be set. Other tool types,
- * among them the IM1=/IM2= lines of NewIcons, stay in their place; new
- * entries go in front of the NewIcons block.
+ * icontypes_merge() of the devkit writes them: only our own tool types are
+ * replaced, a setting with its default value stays as a disabled entry
+ * "(KEY=...)" if the icon had it before, all others stay as they are.
  *
  * Copyright (c) 2026 André Gewert <agewert@ubergeek.de>
  * Released under the MIT License, see LICENSE.
  */
 #include <exec/types.h>
-#include <exec/memory.h>
 #include <dos/dos.h>
 #include <workbench/workbench.h>
 #include <workbench/icon.h>
@@ -23,6 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "icontypes.h"
 #include "settings.h"
 
 /* dark enough for 4.5:1 contrast to black text on the Workbench grey */
@@ -190,53 +188,22 @@ BOOL settings_load_icon(struct Settings *s, CONST_STRPTR name)
 /* writing                                                                   */
 
 #define NUMKEYS (30 + NUMCOLOURS)
-#define ENTRYLEN (PATHLEN + 24)
 
-struct Entry {
-    const char *key;
-    BOOL active;                    /* not the default value */
-    BOOL done;                      /* written */
-    char text[ENTRYLEN];            /* "KEY" or "KEY=value" */
-};
-
-static void entry(struct Entry *e, const char *key, BOOL active, const char *value)
+/* a tool type; 'value' must stay valid until it is written, NULL: a switch */
+static void entry(ToolTypeKey *e, const char *key, BOOL active, const char *value)
 {
     e->key = key;
+    e->value = value;
     e->active = active;
-    e->done = FALSE;
-    if (value) snprintf(e->text, sizeof(e->text), "%s=%s", key, value);
-    else snprintf(e->text, sizeof(e->text), "%s", key);
-}
-
-/* the key of a tool type, also of a disabled one "(KEY=...)" */
-static BOOL has_key(CONST_STRPTR tt, const char *key)
-{
-    const char *p = (const char *)tt;
-    if (*p == '(') p++;
-    while (*key && (*p | 0x20) == (*key | 0x20)) p++, key++;
-    return !*key && (!*p || *p == '=' || *p == ')' || *p == ' ');
 }
 
 BOOL settings_save_icon(const struct Settings *s, CONST_STRPTR name)
 {
-    struct DiskObject *dob;
-    struct Entry *e;
-    STRPTR *old, *tt;
-    ULONG nold = 0, n = 0, i, k, nicons;
-    char num[12], wnum[12], hnum[12], lnum[12], tnum[12], buf[NUMCOLOURS][8], *disabled;
-    char mnum[24], snum[12], inum[12];
-    BOOL ok;
-
-    if (!(dob = GetDiskObject((STRPTR)name))) {
-        /* no icon yet: a default tool icon */
-        if (!(dob = IconBase->lib_Version >= 44 ? GetDiskObjectNew((STRPTR)name)
-                                                : GetDefDiskObject(WBTOOL)))
-            return FALSE;
-    }
-    if (!(e = AllocVec(NUMKEYS * sizeof(*e), MEMF_ANY))) {
-        FreeDiskObject(dob);
-        return FALSE;
-    }
+    ToolTypeKey e[NUMKEYS];
+    char num[12], wnum[12], hnum[12], lnum[12], tnum[12], buf[NUMCOLOURS][8];
+    char mnum[48], snum[12], inum[12];
+    LONG error;
+    int i, k;
 
     k = 0;
     entry(&e[k++], "NOHIGHLIGHT", !s->highlight, NULL);
@@ -283,49 +250,7 @@ BOOL settings_save_icon(const struct Settings *s, CONST_STRPTR name)
         entry(&e[k++], colour_names[i], s->colours[i] != default_colours[i], buf[i]);
     }
 
-    old = (STRPTR *)dob->do_ToolTypes;
-    while (old && old[nold]) nold++;
-    /* new entries go in front of the NewIcons block */
-    for (nicons = 0; nicons < nold; nicons++)
-        if (!strncmp((const char *)old[nicons], "*** DON'T EDIT", 14)) {
-            if (nicons && !strcmp((const char *)old[nicons - 1], " ")) nicons--;
-            break;
-        }
-
-    /* old entries + ours + disabled copies ("(" old ")") + NULL */
-    ok = FALSE;
-    if ((tt = AllocVec((nold + NUMKEYS + 1) * sizeof(STRPTR), MEMF_CLEAR)) &&
-        (disabled = AllocVec(NUMKEYS * (ENTRYLEN + 2), MEMF_ANY))) {
-        char *dp = disabled;
-        for (i = 0; i <= nold; i++) {
-            if (i == nicons)                    /* not yet in the icon */
-                for (k = 0; k < NUMKEYS; k++)
-                    if (!e[k].done && e[k].active) {
-                        tt[n++] = (STRPTR)e[k].text;
-                        e[k].done = TRUE;
-                    }
-            if (i == nold) break;
-            for (k = 0; k < NUMKEYS && !has_key(old[i], e[k].key); k++) ;
-            if (k == NUMKEYS) {                 /* not ours */
-                tt[n++] = old[i];
-            } else if (!e[k].done) {
-                e[k].done = TRUE;
-                if (e[k].active) tt[n++] = (STRPTR)e[k].text;
-                else if (old[i][0] == '(') tt[n++] = old[i];
-                else {                          /* default now: disable it */
-                    snprintf(dp, ENTRYLEN + 2, "(%s)", (const char *)old[i]);
-                    tt[n++] = (STRPTR)dp;
-                    dp += strlen(dp) + 1;
-                }
-            }                                   /* duplicates are dropped */
-        }
-        dob->do_ToolTypes = tt;
-        ok = PutDiskObject((STRPTR)name, dob);
-        dob->do_ToolTypes = old;
-        FreeVec(disabled);
-    }
-    if (tt) FreeVec(tt);
-    FreeVec(e);
-    FreeDiskObject(dob);
-    return ok;
+    error = icontypes_merge((const char *)name, e, k);
+    SetIoErr(error);                /* for the caller's message */
+    return error == 0;
 }

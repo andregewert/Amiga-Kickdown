@@ -25,7 +25,8 @@ Icons) kommen aus dem Submodule `amiga-devkit`:
 - `src/kickdown.c`: Programmlogik des Editors, `src/gui.c`: Fenster, Menü, Speedbar,
   `src/sync.c`: Scroll-Synchronisation (Überschriften als Fixpunkte, Umbruch des Editors wird
   geschätzt und an `GA_TEXTEDITOR_Prop_Entries` kalibriert), `src/highlight.c`: Syntax-Hook,
-  `src/settings.c`: Einstellungen in den Tooltypes des Programm-Icons, `src/prefswin.c`:
+  `src/settings.c`: Einstellungen in den Tooltypes des Programm-Icons (geschrieben mit
+  `icontypes_merge()` aus dem Devkit), `src/prefswin.c`:
   Einstellungsfenster (listbrowser + page.gadget). Gruppen dort komplett per Tagliste bauen:
   `CHILD_Label` gilt nur für das Kind in derselben Tagliste, `LAYOUT_AddChild` per OM_SET erst
   ab V47. Gadgets auf verdeckten Seiten mit `SetPageGadgetAttrs()` ändern.

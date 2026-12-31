@@ -28,7 +28,7 @@ CFLAGS  := $(CPU) -Os -noixemul -fno-common -Wall -Wextra -Wno-unused-parameter 
 MD4CFLAGS := $(CPU) -Os -noixemul -fno-common -DMD4C_USE_ASCII
 
 CONVOBJ := $(B)/mdconv.o $(B)/md4c.o $(B)/md4c-html.o $(B)/entity_stub.o $(B)/fileio.o
-EDITOBJ := $(B)/kickdown.o $(B)/gui.o $(B)/sync.o $(B)/highlight.o $(B)/settings.o $(B)/prefswin.o $(B)/dialog.o $(B)/find.o $(B)/locale.o $(B)/format.o $(B)/mdformat.o $(B)/splash.o $(B)/printwin.o $(B)/imgpath.o $(CONVOBJ)
+EDITOBJ := $(B)/kickdown.o $(B)/gui.o $(B)/sync.o $(B)/highlight.o $(B)/settings.o $(B)/tooltypes.o $(B)/icontypes.o $(B)/prefswin.o $(B)/dialog.o $(B)/find.o $(B)/locale.o $(B)/format.o $(B)/mdformat.o $(B)/splash.o $(B)/printwin.o $(B)/imgpath.o $(CONVOBJ)
 TOOLOBJ := $(B)/mdtohtml.o $(B)/mdtree.o $(B)/mdtree_dos.o $(CONVOBJ)
 GUIDEOBJ := $(B)/mdtoguide.o $(B)/mdguide.o $(B)/natsort.o $(B)/mdtree.o $(B)/mdtree_dos.o $(CONVOBJ)
 
@@ -63,7 +63,10 @@ $(B)/%.o: src/%.c src/kickdown.h src/strings.h src/settings.h src/mdconv.h src/m
 	@mkdir -p $(B)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(B)/natsort.o: $(DEVKIT)/src/natsort.c $(DEVKIT)/src/natsort.h
+$(B)/settings.o: $(DEVKIT)/src/tooltypes.h $(DEVKIT)/src/icontypes.h
+
+# modules of the devkit: natural order, tool types
+$(B)/natsort.o $(B)/tooltypes.o $(B)/icontypes.o: $(B)/%.o: $(DEVKIT)/src/%.c $(wildcard $(DEVKIT)/src/*.h)
 	@mkdir -p $(B)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -105,9 +108,12 @@ test/hostsync: test/hostsync.c test/hoststubs.h src/sync.c src/mdconv.c src/mdco
 test/hosthl: test/hosthl.c src/highlight.c
 	cc -g -Wall -fsanitize=address,undefined -Itest/hostinc -o $@ test/hosthl.c
 
-# host test of the settings in tool types (src/settings.c with stubs)
-test/hostset: test/hostset.c src/settings.c src/settings.h
-	cc -g -Wall -Wno-unused-function -fsanitize=address,undefined -Itest/hostinc -o $@ test/hostset.c
+# host test of the settings in tool types (src/settings.c and the
+# devkit's icontypes.c with stubs)
+TTSRC := $(DEVKIT)/src/tooltypes.c $(DEVKIT)/src/icontypes.c
+test/hostset: test/hostset.c src/settings.c src/settings.h $(TTSRC) $(TTSRC:.c=.h)
+	cc -g -Wall -Wno-unused-function -fsanitize=address,undefined -Itest/hostinc -I$(DEVKIT)/src -o $@ \
+		test/hostset.c $(DEVKIT)/src/tooltypes.c
 
 # host test of the formatting commands (src/mdformat.c)
 test/hostfmt: test/hostfmt.c src/mdformat.c src/mdformat.h

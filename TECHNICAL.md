@@ -23,7 +23,7 @@ Some features depend on newer versions and are switched off without them:
 | Formatting buttons shown later in a second row (toolbar with texts) | layout.gadget V47 (`LAYOUT_AddChild` with OM_SET) | `gui_show_format()` (`gui.c`) |
 | Printing, PostScript and PDF | html.gadget/htmlttf.gadget 1.2 (`HTMLM_Export`, `HTMLM_PrintBegin`) | `gadget_can_print()` (`printwin.c`) |
 | GitHub look (table lines, code backgrounds, quote bar), `FITIMAGES` | html.gadget 1.2 (CSS, `HTML_FitImages`) | not checked, older versions ignore it |
-| Program icon in the splash and About window | icon.library V44 (`GetDiskObjectNew`) | `splash.c` (`settings.c` falls back to `GetDiskObject()`) |
+| Program icon in the splash and About window | icon.library V44 (`GetDiskObjectNew`) | `splash.c` |
 
 html.gadget (htmlttf.gadget with `TTF`) is opened in any version, first
 as `gadgets/<name>` (the class path), then as `PROGDIR:<name>`
@@ -76,8 +76,8 @@ arguments (`shell_options()`) or the tool types of the project icon a
 Workbench start was given (`wb_options()`) override them. A relative
 `TEMPLATE` tool type is relative to the drawer of the icon it is in.
 Saving writes only Kickdown's own tool types back into the program icon;
-see the head of `settings.c` for how foreign entries and the NewIcons
-block are kept. Page range and copies of the print window are not
+`icontypes_merge()` of the devkit keeps foreign entries and the NewIcons
+block. Page range and copies of the print window are not
 settings.
 
 The steps for a new setting are listed in `CLAUDE.md`.
