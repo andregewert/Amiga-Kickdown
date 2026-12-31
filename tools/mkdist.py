@@ -3,7 +3,7 @@
 #
 # Copyright (c) 2026 André Gewert <agewert@ubergeek.de>, MIT License
 #
-# Creates dist/Kickdown/ with the programs, an example, the documentation
+# Creates dist/Kickdown/ with the programs, html.gadget, an example, the documentation
 # (README*.md converted to ISO-8859-1), the licence of md4c and the icons
 # (the Masonicons of icons/Masonicons/ next to the files, every style in
 # Icons/, see icons.py), then packs it with lha. The sources are not in the
@@ -38,6 +38,8 @@ def main():
     copy(b('bin', 'Kickdown'), os.path.join(PKG, 'Kickdown'))
     for tool in ('mdtohtml', 'mdtoguide'):
         copy(b('bin', tool), os.path.join(PKG, 'C', tool))
+    # next to Kickdown it works without installing (PROGDIR:Classes/Gadgets)
+    copy(b('bin', 'Classes', 'Gadgets', 'html.gadget'), os.path.join(PKG, 'Classes', 'Gadgets', 'html.gadget'))
     copy(b('test', 'features.md'), os.path.join(PKG, 'Example.md'))
     copy(b('html_gadget', 'demo', 'boing.gif'), os.path.join(PKG, 'boing.gif'))
     copy(b('test', 'template.html'), os.path.join(PKG, 'Template.html'))
@@ -73,7 +75,7 @@ def main():
              ('LICENSE', 'license', WBPROJECT, dict(default_tool=MULTIVIEW)),
              ('Docs/README.md', 'markdown', WBPROJECT, dict(default_tool=MULTIVIEW)),
              ('Docs/README.de.md', 'markdown', WBPROJECT, dict(default_tool=MULTIVIEW))]
-    for d in ['C', 'Docs', 'Icons', 'Licenses', 'Catalogs'] + ['Catalogs/' + l for l in languages]:
+    for d in ['C', 'Classes', 'Classes/Gadgets', 'Docs', 'Icons', 'Licenses', 'Catalogs'] + ['Catalogs/' + l for l in languages]:
         icons.append((d, 'drawer', WBDRAWER, {}))
 
     top = b('icons', 'Masonicons')

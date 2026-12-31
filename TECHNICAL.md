@@ -26,7 +26,9 @@ Some features depend on newer versions and are switched off without them:
 | Program icon in the splash and About window | icon.library V44 (`GetDiskObjectNew`) | `splash.c` |
 
 html.gadget (htmlttf.gadget with `TTF`) is opened in any version, first
-as `gadgets/<name>` (the class path), then as `PROGDIR:<name>`
+as `gadgets/<name>` (the class path), then from Kickdown's drawer as
+`PROGDIR:Classes/Gadgets/<name>` (html.gadget comes with Kickdown, laid
+out like that in `bin/` and in the archive) and `PROGDIR:<name>`
 (`open_html()`).
 
 ## Start, splash window and toolbar

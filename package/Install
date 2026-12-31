@@ -22,12 +22,9 @@
         "Welcome to the installation of Kickdown, a Markdown editor with HTML preview, and mdtohtml and mdtoguide, which convert Markdown to HTML and AmigaGuide in the Shell."
         "Willkommen zur Installation von Kickdown, einem Markdown-Editor mit HTML-Vorschau, sowie mdtohtml und mdtoguide, die Markdown in der Shell in HTML und AmigaGuide umwandeln."))
 
-; html.gadget is needed for the preview (Aminet dev/gui/html_gadget.lha)
-(if (= (exists "SYS:Classes/Gadgets/html.gadget" (noreq)) 0)
-    (message
-        (select #l
-            "html.gadget is not installed in SYS:Classes/Gadgets. Kickdown needs it for the preview: please install it from Aminet (dev/gui/html_gadget.lha), or put it next to Kickdown."
-            "html.gadget ist nicht in SYS:Classes/Gadgets installiert. Kickdown braucht es für die Vorschau: bitte von Aminet installieren (dev/gui/html_gadget.lha) oder neben Kickdown legen.")))
+; an installed html.gadget is preferred to the one in Kickdown's drawer: if
+; there is one, an update should renew it
+(set #global (if (exists "SYS:Classes/Gadgets/html.gadget" (noreq)) 8 0))
 
 ; copies one file of the archive to #dest
 (procedure P_COPYFILE #file #prompt
@@ -48,12 +45,17 @@
 (set #parts
     (askoptions
         (prompt (select #l "Which parts do you want to install?" "Welche Teile sollen installiert werden?"))
-        (help @askoptions-help)
+        (help
+            (select #l
+                "Kickdown brings html.gadget for the preview and finds it in its own drawer. The copy in SYS:Classes is for other programs. A newer version that is already installed is not replaced.\n\n"
+                "Kickdown bringt html.gadget für die Vorschau mit und findet es in seiner eigenen Schublade. Die Kopie in SYS:Classes ist für andere Programme gedacht. Eine bereits installierte neuere Version wird nicht ersetzt.\n\n")
+            @askoptions-help)
         (choices
             (select #l "Kickdown (with page template and example)" "Kickdown (mit Seiten-Template und Beispiel)")
             (select #l "mdtohtml and mdtoguide to C:" "mdtohtml und mdtoguide nach C:")
-            (select #l "Documentation" "Dokumentation"))
-        (default 7)))
+            (select #l "Documentation" "Dokumentation")
+            (select #l "html.gadget also in SYS:Classes" "html.gadget zusätzlich in SYS:Classes"))
+        (default (+ 7 #global))))
 
 (if (OR (IN #parts 0) (IN #parts 2))
     (
@@ -99,6 +101,19 @@
         (P_COPYFILE "Template.html" (select #l "Copying the page template" "Das Seiten-Template wird kopiert"))
         (P_COPYFILE "Example.md" (select #l "Copying the example" "Das Beispiel wird kopiert"))
         (P_COPYFILE "boing.gif" (select #l "Copying the example" "Das Beispiel wird kopiert"))
+        ; html.gadget for the preview, found in PROGDIR:Classes/Gadgets
+        (set #classes (tackon #dest "Classes"))
+        (if (= (exists #classes) 0)
+            (makedir #classes))
+        (if (= (exists (tackon #classes "Gadgets")) 0)
+            (makedir (tackon #classes "Gadgets")))
+        (copyfiles
+            (prompt (select #l "Copying html.gadget" "html.gadget wird kopiert"))
+            (help @copyfiles-help)
+            (source "Classes/Gadgets/html.gadget")
+            (dest (tackon #classes "Gadgets")))
+        (P_ICON "Classes" #dest)
+        (P_ICON "Classes/Gadgets" #classes)
         (if (= #keep 0)
             (P_ICON "Kickdown" #dest))
         (P_ICON "Template.html" #dest)
@@ -136,6 +151,15 @@
         (P_ICON "Docs" #dest)
         (P_ICON "Docs/README.md" (tackon #dest "Docs"))
         (P_ICON "Docs/README.de.md" (tackon #dest "Docs"))))
+
+; html.gadget for all programs; copylib keeps a newer version
+(if (IN #parts 3)
+    (copylib
+        (prompt (select #l "Installing html.gadget in SYS:Classes/Gadgets" "html.gadget wird in SYS:Classes/Gadgets installiert"))
+        (help @copylib-help)
+        (source "Classes/Gadgets/html.gadget")
+        (dest "SYS:Classes/Gadgets")
+        (confirm)))
 
 ; the drawer's own icon: an update with kept settings leaves it where it is
 (if (OR (IN #parts 0) (IN #parts 2))

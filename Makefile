@@ -13,8 +13,10 @@ MD4C    := md4c/src
 MD4CVER := $(shell git -C md4c describe --tags 2>/dev/null | sed 's/^release-//;s/^v//')
 MDDEFS  := -DMD4C_USE_ASCII -I$(MD4C) '-DMD4C_VERSION_STR="$(MD4CVER)"'
 
-# public headers of html.gadget (git submodule)
-HTMLINC := html_gadget/include
+# html.gadget (git submodule): its public headers, and the class with bitmap
+# fonts, which comes with Kickdown
+HTMLDIR := html_gadget
+HTMLINC := $(HTMLDIR)/include
 
 # shared tools (git submodule): catalogs, icons, Aminet archive, charcheck
 DEVKIT  := amiga-devkit
@@ -37,7 +39,7 @@ GUIDEOBJ := $(B)/mdtoguide.o $(B)/mdguide.o $(B)/natsort.o $(B)/mdtree.o $(B)/md
 LANGUAGES := $(basename $(notdir $(wildcard catalogs/*.ct)))
 CATALOGS  := $(foreach l,$(LANGUAGES),$(O)/Catalogs/$(l)/Kickdown.catalog)
 
-all: charcheck $(O)/Kickdown $(O)/mdtohtml $(O)/mdtoguide $(CATALOGS)
+all: charcheck $(O)/Kickdown $(O)/mdtohtml $(O)/mdtoguide $(CATALOGS) $(O)/Classes/Gadgets/html.gadget
 
 # the built-in strings; src/strings.h is in git, so building needs no Python
 # as long as catalogs/Kickdown.cd is not changed
@@ -84,6 +86,14 @@ $(O)/mdtoguide: $(GUIDEOBJ)
 	@mkdir -p $(O)
 	$(CC) $(CPU) -noixemul -Wl,-u,___stkinit -o $@.debug $(GUIDEOBJ)
 	$(STRIP) -o $@ $@.debug
+
+# html.gadget is built by its own Makefile, with our devkit (the submodule
+# nested in it is not needed)
+$(O)/Classes/Gadgets/html.gadget: $(wildcard $(HTMLDIR)/src/*.c $(HTMLDIR)/src/*.h $(HTMLDIR)/include/gadgets/*.h) $(HTMLDIR)/Makefile
+	@mkdir -p $(B)/html_gadget $(dir $@)
+	$(MAKE) -C $(HTMLDIR) PREFIX=$(PREFIX) DEVKIT=$(abspath $(DEVKIT)) \
+		B=$(abspath $(B))/html_gadget O=$(abspath $(B))/html_gadget $(abspath $(B))/html_gadget/html.gadget
+	cp $(B)/html_gadget/html.gadget $@
 
 # Amiga sources and texts must be ISO-8859-1: "make charcheck" refuses UTF-8
 # sequences (amiga-devkit/make/charcheck.mk).

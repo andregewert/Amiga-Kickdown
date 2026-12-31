@@ -890,7 +890,8 @@ static struct Library *open_class(CONST_STRPTR name, ULONG ver)
     return base;
 }
 
-/* html.gadget/htmlttf.gadget: installed or next to the program */
+/* html.gadget/htmlttf.gadget: installed, in our drawer's Classes/Gadgets
+ * (html.gadget comes with Kickdown) or next to the program            */
 static struct Library *open_html(BOOL ttf)
 {
     CONST_STRPTR name = (CONST_STRPTR)(ttf ? "htmlttf.gadget" : "html.gadget");
@@ -898,6 +899,8 @@ static struct Library *open_html(BOOL ttf)
     struct Library *base;
 
     sprintf(path, "gadgets/%s", (const char *)name);
+    if ((base = OpenLibrary((STRPTR)path, 1))) return base;
+    sprintf(path, "PROGDIR:Classes/Gadgets/%s", (const char *)name);
     if ((base = OpenLibrary((STRPTR)path, 1))) return base;
     sprintf(path, "PROGDIR:%s", (const char *)name);
     if ((base = OpenLibrary((STRPTR)path, 1))) return base;

@@ -19,8 +19,8 @@ Free Pascal based `mdtohtml` from [PubAmiga](https://github.com/andregewert/PubA
 ## Requirements
 
 * AmigaOS 3.2
-* [html.gadget](https://github.com/andregewert/Amiga-HTML-Gadget) 1.2 in `SYS:Classes/Gadgets/` or next to Kickdown
-  (optionally `htmlttf.gadget` for TrueType fonts)
+* [html.gadget](https://github.com/andregewert/Amiga-HTML-Gadget) for the preview is included
+  (optionally `htmlttf.gadget` for TrueType fonts, not included)
 * [AISS](http://masonicons.info/) for the toolbar images (`TBIMAGES:` assign); without it the buttons show text
 
 `mdtohtml` and `mdtoguide` only need dos.library and run on any AmigaOS from 2.0.
@@ -229,7 +229,7 @@ comes with the **Masonicons** by Martin "Mason" Merz (used with his kind permiss
 ## Building
 
 Requires [bebbo's amiga-gcc](https://codeberg.org/bebbo/amiga-gcc) in `/opt/amiga` (with NDK 3.2)
-and Python 3. md4c, the html.gadget headers and the shared build tools
+and Python 3. md4c, html.gadget and the shared build tools
 ([amiga-devkit](https://github.com/andregewert/Amiga-Devkit)) are git submodules.
 
 ```
