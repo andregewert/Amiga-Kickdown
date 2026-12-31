@@ -20,7 +20,7 @@
 #include "mdconv.h"
 #include "mdguide.h"
 
-static const char version[] = "$VER: mdtoguide 1.0 (30.12.2026)";
+static const char version[] = "$VER: mdtoguide 1.0 (31.12.2026)";
 
 /* minimum stack, libnix swaps to a bigger one at startup if needed */
 unsigned long __stack = 32768;

@@ -45,7 +45,7 @@
 #include "fileio.h"
 #include "settings.h"
 
-#define VERSION_TEXT "1.3 (20.12.2026)"
+#define VERSION_TEXT "1.4 (31.12.2026)"
 static const char version[] = "$VER: " APPNAME " " VERSION_TEXT;
 
 /* initialised explicitly: as COMMON symbols they would pull in the
